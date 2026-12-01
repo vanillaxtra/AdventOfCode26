@@ -2026,17 +2026,17 @@ fn main() {
 
 
     for i in 0..3 {
-        let mut highestnum = 0;
-        let mut highestcount = 0;
+        let mut lowestnum = 999;
+        let mut lowestcount = 999;
 
         for (num, count) in &counts {
-            if *count > highestcount {
-                highestcount = *count;
-                highestnum = *num;
+            if *count < lowestcount {
+                lowestcount = *count;
+                lowestnum = *num;
             }
         }
-        println!("{} {}", highestnum, highestcount);
-        counts.remove(&highestnum);
+        println!("{} {}", lowestnum, lowestcount);
+        counts.remove(&lowestnum);
         
     }
     
